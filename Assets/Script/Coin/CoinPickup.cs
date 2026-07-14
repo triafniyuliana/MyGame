@@ -35,6 +35,13 @@ public class CoinPickup : MonoBehaviour
                 return;
             }
             CoinManager.Instance.AddCoin(1);
+
+            // Mainkan suara pickup coin
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.PlayCoinSound();
+            }
+
             Destroy(gameObject);
         }
     }

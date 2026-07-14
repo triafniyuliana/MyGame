@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class PlayerHealth : MonoBehaviour
@@ -11,7 +12,8 @@ public class PlayerHealth : MonoBehaviour
     private int currentHealth;
 
     [Header("UI")]
-    public TMP_Text healthText;
+    public Slider healthSlider;       // drag GameObject "Healt" ke sini
+    public TMP_Text healthText;       // opsional, boleh dikosongkan kalau tidak dipakai lagi
 
     [Header("Game Over")]
     public GameObject gameplayCanvas;
@@ -25,6 +27,13 @@ public class PlayerHealth : MonoBehaviour
     private void Start()
     {
         currentHealth = maxHealth;
+
+        if (healthSlider != null)
+        {
+            healthSlider.maxValue = maxHealth;
+            healthSlider.value = currentHealth;
+        }
+
         UpdateUI();
 
         if (gameOverCanvas != null)
@@ -67,37 +76,39 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = Mathf.Clamp(value, 0, maxHealth);
         UpdateUI();
     }
+
     private void UpdateUI()
     {
-        Debug.Log("Update UI");
+        Debug.Log("Update UI, currentHealth: " + currentHealth);
+
+        if (healthSlider != null)
+        {
+            healthSlider.value = currentHealth;
+        }
+        else
+        {
+            Debug.LogError("Health Slider NULL - belum di-assign di Inspector");
+        }
 
         if (healthText != null)
         {
             healthText.text = currentHealth.ToString();
         }
-        else
-        {
-            Debug.LogError("Health Text NULL");
-        }
     }
 
-    private void Die()
+private void Die()
+{
+    Debug.Log("Game Over");
+
+    if (GameManager.Instance != null)
     {
-        Debug.Log("Game Over");
-
-        if (gameplayCanvas != null)
-        {
-            gameplayCanvas.SetActive(false);
-        }
-
-        if (gameOverCanvas != null)
-        {
-            gameOverCanvas.SetActive(true);
-        }
-
-        Time.timeScale = 0f;
+        GameManager.Instance.GameOver();
     }
-
+    else
+    {
+        Debug.LogError("GameManager.Instance NULL - tidak bisa trigger Game Over");
+    }
+}
     public int GetCurrentHealth()
     {
         return currentHealth;

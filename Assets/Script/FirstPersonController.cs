@@ -4,6 +4,7 @@ public class FirstPersonController : MonoBehaviour
 {
     [Header("Movement Speeds")]
     [SerializeField] private float walkSpeed = 3f;
+    [SerializeField] private float runSpeed = 6f;
 
     [Header("Jump Parameters")]
     [SerializeField] private float gravityMultiplier = 1f;
@@ -54,9 +55,10 @@ public class FirstPersonController : MonoBehaviour
     private void HandleMovement()
     {
         Vector3 worldDirection = CalculateWorldDirection();
+        float currentSpeed = RunToggle.isRunning ? runSpeed : walkSpeed;
 
-        currentMovement.x = worldDirection.x * walkSpeed;
-        currentMovement.z = worldDirection.z * walkSpeed;
+        currentMovement.x = worldDirection.x * currentSpeed;
+        currentMovement.z = worldDirection.z * currentSpeed;
 
         HandleJumping();
 

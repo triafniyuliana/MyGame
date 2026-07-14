@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GameFPS.unity
     guid: a69d5014425e641409fb4d3f6dd1bbc7
+  - enabled: 1
+    path: Assets/Scenes/GameFPS 2.unity
+    guid: aeafdb5087d7400418efac5ffea42fd0
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
